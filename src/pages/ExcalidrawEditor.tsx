@@ -93,7 +93,9 @@ export const ExcalidrawEditorPage: React.FC<Props> = ({ drawingId }) => {
   };
 
   return (
-    <div className="-mt-6.5 -mb-2.5 -ml-2.5 h-[calc(100vh-1.4rem)] w-[calc(100%+1.25rem)] overflow-clip rounded-md">
+    // Fills CARE's page area: the viewport less the top bar (3.5rem), the
+    // page's bottom padding (1rem) and its inset margins (2 × 0.5rem).
+    <div className="h-[calc(100dvh-5.5rem)] w-full overflow-clip rounded-md">
       <Excalidraw
         UIOptions={{
           canvasActions: {
