@@ -16,7 +16,7 @@ import {
   Excalidraw,
   hashElementsVersion,
 } from "@excalidraw/excalidraw";
-import { useNavigationPrompt } from "raviger";
+import { useBlocker } from "@tanstack/react-router";
 import { SaveIcon, XIcon } from "lucide-react";
 
 import "@excalidraw/excalidraw/index.css";
@@ -32,7 +32,11 @@ export const ExcalidrawEditorPage: React.FC<Props> = ({ drawingId }) => {
   const [value, setValue] = useState<ExcalidrawDrawingObjectValue>();
   const [isDirty, setIsDirty] = useState(false);
 
-  useNavigationPrompt(isDirty, t("unsaved_changes"));
+  useBlocker({
+    shouldBlockFn: () => !window.confirm(t("unsaved_changes")),
+    enableBeforeUnload: true,
+    disabled: !isDirty,
+  });
 
   const { data, isFetching: isFetchingDrawing } = useQuery({
     queryKey: ["drawing", drawingId],

@@ -55,7 +55,7 @@ import {
   TriangleAlertIcon,
   UserIcon,
 } from "lucide-react";
-import { navigate } from "raviger";
+import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import Page from "@/components/Page";
 
@@ -118,6 +118,7 @@ interface NewDrawingButtonProps {
 
 const NewDrawingButton = (props: NewDrawingButtonProps) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
 
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -136,7 +137,7 @@ const NewDrawingButton = (props: NewDrawingButtonProps) => {
       setShowCreateModal(false);
       setName("");
       setNote("");
-      navigate(`./drawing/${data.id}`);
+      navigate({ to: `../drawing/${data.id}`, unsafeRelative: "path" });
     },
   });
 
@@ -351,9 +352,10 @@ export const EncounterFileDrawingsTab: React.FC<EncounterFileSubTabProps> = (
 
 const DrawingCard = ({ artifact }: { artifact: MetaArtifactRead }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const handleSelect = () => {
-    navigate(`./drawing/${artifact.id}`);
+    navigate({ to: `../drawing/${artifact.id}`, unsafeRelative: "path" });
   };
 
   const isSupported =
