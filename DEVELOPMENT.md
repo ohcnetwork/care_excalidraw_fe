@@ -17,7 +17,7 @@ The plugin shares these modules with CARE: `react`, `react-dom`, `react-i18next`
   - `/patient/:patientId/drawing/:drawingId`
 - **Storage.** Drawings are CARE meta artifacts (`/api/v1/meta_artifacts/`) with `object_type: "drawing"`. See [SCHEMA.md](SCHEMA.md).
 - **Permissions.** The tab lists drawings for users with `can_view_clinical_data`, or `can_read_encounter_clinical_data` on an encounter. Creating one needs `can_write_encounter_clinical_data` on an active encounter, or `can_write_patient` for a patient.
-- **Text.** English strings are in `public/locale/en.json`. CARE loads `<origin>/locale/<lng>.json` for the plugin.
+- **Text.** English strings are in `public/locale/en.json`. CARE loads `<origin>/locale/<lng>.json` into the namespace named by `frontend.name` in `care.json` (`care_excalidraw_fe`), which `src/hooks/use-translation.ts` reads.
 
 ## Tech stack
 

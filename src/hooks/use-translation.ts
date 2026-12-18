@@ -1,9 +1,10 @@
 import { useTranslation as useI18nNextTranslation } from "react-i18next";
 
 /**
- * A wrapper around react-i18next's `useTranlsation` hook with care_excalidraw
- * namespace pre-configured.
+ * A wrapper around react-i18next's `useTranslation` hook with the plugin's
+ * namespace pre-configured. CARE loads the plugin's locale files into the
+ * namespace named by `frontend.name` in care.json.
  */
 export const useTranslation = () => {
-  return useI18nNextTranslation("care_excalidraw");
+  return useI18nNextTranslation("care_excalidraw_fe");
 };

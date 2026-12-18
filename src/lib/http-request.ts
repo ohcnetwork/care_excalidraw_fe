@@ -37,7 +37,7 @@ export const apiRoutes = <
 };
 
 type ExtractRouteParams<T extends string> =
-  T extends `${infer _Start}{${infer Param}}${infer Rest}`
+  T extends `${string}{${infer Param}}${infer Rest}`
     ? Param | ExtractRouteParams<Rest>
     : never;
 

@@ -29,9 +29,9 @@ export default defineConfig({
     target: "esnext",
     minify: true,
     cssCodeSplit: false,
-    modulePreload: {
-      polyfill: false,
-    },
+    // Preload hints resolve against CARE's origin, where these chunks don't
+    // exist. The chunks import each other relative to remoteEntry.js.
+    modulePreload: false,
     rollupOptions: {
       external: [],
       input: {
