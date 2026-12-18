@@ -4,7 +4,13 @@ This guide is for developers. For what the plugin does in CARE, see [README.md](
 
 ## CARE compatibility
 
-The `care-3.1` branch supports CARE 3.1 and later; see CARE's plug versioning model in care_fe's `plugs-versioning.md`. The plugin is a CARE micro-frontend built with [Module Federation](https://github.com/originjs/vite-plugin-federation). CARE loads its `manifest` at runtime from `remoteEntry.js`.
+Each branch supports a line of CARE releases; see CARE's plug versioning model in care_fe's `plugs-versioning.md`:
+
+- `care-3.0`: CARE 3.0.
+- `care-3.1`: CARE 3.1 and later.
+- `main`, the default branch, always matches the newest version branch, now `care-3.1`. The app store shows the README from `main`. Push changes to both: `git push origin care-3.1 care-3.1:main`.
+
+The plugin is a CARE micro-frontend built with [Module Federation](https://github.com/originjs/vite-plugin-federation). CARE loads its `manifest` at runtime from `remoteEntry.js`.
 
 The plugin shares these modules with CARE: `react`, `react-dom`, `react-i18next`, `@tanstack/react-query`, `@tanstack/react-router` and `sonner`. It navigates with CARE's router: `useNavigate` opens a drawing and `useBlocker` guards unsaved changes. Since CARE 3.1 no longer shares raviger, the plugin doesn't use it.
 
@@ -59,7 +65,11 @@ Chrome's Local Network Access checks block a CARE served from a public `https` a
 
 ## App store and deployment
 
-`care.json` at the root of `care-3.1` lists the plugin in the CARE app store. Cloudflare Pages builds every push. The `care-3.1` branch is served at `https://care-3-1.care-excalidraw.pages.dev`, and `care.json` points its `frontend.url` and `icon` there.
+`care.json` at the root of `care-3.1` lists the plugin in the CARE app store. Cloudflare Pages builds every push and serves each branch at its own address:
+
+- `care-3.1`: `https://care-3-1.care-excalidraw.pages.dev`. `care.json` points its `frontend.url` and `icon` here.
+- `care-3.0`: `https://care-3-0.care-excalidraw.pages.dev`, for CARE 3.0 sites.
+- `main`: `https://care-excalidraw.pages.dev`, which follows the newest version branch.
 
 The README is the app store's product page, and CARE shows it on the app's page. Keep every link and image in it absolute. Store screenshots in `docs/screenshots/`.
 
