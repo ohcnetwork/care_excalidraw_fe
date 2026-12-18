@@ -1,75 +1,44 @@
 # CARE Excalidraw
 
-A CARE plugin that embeds an [Excalidraw](https://excalidraw.com/) whiteboard
-into CARE, letting clinicians sketch and annotate diagrams directly within
-patient workflows.
+Sketch it instead of describing it. CARE Excalidraw adds a **Drawings** tab to the files of every encounter and patient in CARE. Doctors and nurses draw examination findings, wounds and procedures, or simple instructions for a patient's family, on a whiteboard. Each drawing is saved with the patient's record.
 
-<img width="5088" height="3796" alt="image" src="https://github.com/user-attachments/assets/bfb49294-fad6-48fe-a791-3f3996ef552b" />
+![The Drawings tab of an encounter's files, with three saved drawings](https://raw.githubusercontent.com/ohcnetwork/care_excalidraw_fe/care-3.1/docs/screenshots/drawings-tab.png)
 
-> Built as a CARE micro-frontend using
-> [Module Federation](https://github.com/originjs/vite-plugin-federation). The
-> plugin exposes a `manifest` that CARE loads at runtime from a remote
-> `remoteEntry.js`.
+## What you can do
 
-## Tech stack
+- **Draw on a whiteboard inside CARE.** Use shapes, arrows, lines, a freehand pen, text and colours. The hand-drawn style is quick to sketch with and easy to read.
+- **Name each drawing and add a note.** The note shows on the drawing's card, so the list reads like a summary.
+- **Find a drawing at a glance.** Every drawing has a thumbnail, and you can search by name. The newest drawings come first.
+- **Come back to a drawing.** Open any drawing to add to it, then press **Save**.
+- **Export a picture.** Choose **Export image...** in the editor's menu to save a copy as a PNG or SVG file.
 
-- React 19 + TypeScript
-- Vite 6 with `@originjs/vite-plugin-federation`
-- `@excalidraw/excalidraw`
-- Tailwind CSS v4
-- `raviger` (routing) and `react-i18next` (localization) — shared with the CARE host
+![Creating a drawing: name it, sketch a sutured forearm laceration, and save it to the encounter](https://raw.githubusercontent.com/ohcnetwork/care_excalidraw_fe/care-3.1/docs/screenshots/new-drawing.gif)
+
+## In the patient's record
+
+- **Encounter drawings:** drawings made during a visit are in that encounter's **Files → Drawings**.
+- **Patient drawings:** drawings that belong to the patient rather than to one visit are in the patient's own **Files → Drawings**.
+
+Each card shows the drawing, its name and note, when it last changed and who created it. Select a card to open the drawing at full size.
+
+![A saved abdominal examination drawing, open in the editor](https://raw.githubusercontent.com/ohcnetwork/care_excalidraw_fe/care-3.1/docs/screenshots/editor.png)
+
+## Good to know
+
+- **Saving:** a drawing is saved only when you press **Save**. If you close the editor or go to another page with unsaved changes, CARE asks before discarding them.
+- **Closed encounters:** once an encounter is completed, cancelled or discontinued, no new drawings can be added to it. Its earlier drawings stay in the list.
+- **Permissions:** adding a drawing needs permission to edit the encounter's clinical data, or to edit the patient for patient drawings. Seeing drawings needs permission to view clinical data.
 
 ## Getting started
 
-Clone the repository and install dependencies:
+CARE Excalidraw needs CARE 3.1 or later.
 
-```bash
-git clone https://github.com/ohcnetwork/care_excalidraw_fe
-cd care_excalidraw_fe
-npm install
-```
+1. A CARE administrator installs **CARE Excalidraw** from the Apps page.
+2. The **Drawings** tab appears under **Files** in every encounter and patient. There is nothing to add to your forms.
+3. Clinicians open **Files → Drawings** and choose **New Drawing**.
 
-Start the dev server (builds the federated bundle in watch mode and serves a
-preview):
+Drawings are stored in CARE's own database, so no extra server setup is needed.
 
-```bash
-npm run dev
-```
+---
 
-The plugin is served at `http://localhost:4173`, with the federation entry at
-`http://localhost:4173/assets/remoteEntry.js`.
-
-## Connecting the plugin to CARE
-
-Make sure you have CARE running locally, then:
-
-1. Open the CARE Admin Dashboard (usually `http://localhost:4000/admin`).
-2. Go to the **Apps** section and click **Add New Config**.
-3. Add a slug and set the following as the Meta:
-
-   ```json
-   {
-     "url": "http://localhost:4173/assets/remoteEntry.js",
-     "name": "care_excalidraw"
-   }
-   ```
-
-4. Save the configuration and reload CARE.
-
-> The `name` **must** match the federation `name` in `vite.config.ts`
-> (`care_excalidraw`). Changing one without the other will prevent CARE from
-> resolving the remote module.
-
-### Via the CARE App Store
-
-This plugin is published in the
-[CARE Apps Registry](https://github.com/ohcnetwork/care_apps_registry) as
-`care_excalidraw`. When installing through the App Store, CARE computes the
-`meta.url` from the configured **App base URL** as
-`${appBaseUrl}/assets/remoteEntry.js`, so you only need to provide the base URL
-(e.g. `http://localhost:4173` for local development or
-`https://care-excalidraw.pages.dev` for production).
-
-## License
-
-MIT
+For developers: [DEVELOPMENT.md](https://github.com/ohcnetwork/care_excalidraw_fe/blob/care-3.1/DEVELOPMENT.md) covers setup, building and how the plugin fits into CARE, and [SCHEMA.md](https://github.com/ohcnetwork/care_excalidraw_fe/blob/care-3.1/SCHEMA.md) describes the saved data. Licensed under MIT.
